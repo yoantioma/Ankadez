@@ -12,6 +12,7 @@ urlpatterns = [
     path('pme/', include('apps.pme.urls')),
     path('investisseur/', include('apps.investissement.urls')),
     path('partenaire/', include('apps.pme.urls_partenaire')),
+    path('bienvenue/', include('apps.onboarding.urls')),
 ]
 
 # Les fichiers de data room ne sont jamais servis en accès libre : ils passent par pme:telecharger_piece.

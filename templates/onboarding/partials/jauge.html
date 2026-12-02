@@ -1,0 +1,1 @@
+{% load onboarding %}<div class="jauge" style="width:{{ taille }}px;height:{{ taille }}px">{% anneau valeur taille epaisseur %}<div class="jauge-val"><b style="font-size:{{ police }}px">{{ affiche|default:valeur }}</b>{% if sous %}<span style="font-size:{{ sous_police|default:13 }}px">{{ sous }}</span>{% endif %}</div></div>

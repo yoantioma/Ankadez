@@ -1,0 +1,40 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}{% if diag %}{{ titre_score }}{% else %}Votre monde idéal est prêt{% endif %}{% endblock %}
+{% block contenu %}
+{% if diag %}
+<div class="res-score">
+  <span>{{ titre_score }}</span>
+  <div class="mob">{% include 'onboarding/partials/jauge.html' with valeur=diag.score taille=190 epaisseur=16 police=57 sous='sur 100' sous_police=20 %}</div>
+  <b class="desk" style="font-size:72px;font-weight:800;letter-spacing:-0.05em;line-height:1">{{ diag.score }}<small style="font-size:22px;color:#8B889C;font-weight:600"> sur 100</small></b>
+  <p class="lecture">{{ diag.lecture }}</p>
+  <div class="res-meta"><span class="pastille or" style="height:27px;padding:0 11px;font-size:13px">Indice déclaré</span><span class="calc">Calculé sur vos réponses</span></div>
+  <p style="font-size:13px;color:#8B889C;line-height:1.45;max-width:320px">Indice déclaré, calculé sur vos réponses : les grades viendront avec vos pièces.</p>
+</div>
+{% if diag.actions %}
+<div class="carte-grise">
+  <div class="tete-carte">3 actions pour gagner des points</div>
+  {% for a in diag.actions %}<div class="action-ligne"><span class="num">{{ forloop.counter }}</span><span class="lib">{{ a.texte }}</span><span class="gain">+{{ a.gain }} pts</span></div>{% endfor %}
+</div>
+{% endif %}
+{% if diag.accompagnateurs %}
+<div class="accompagnateurs"><b>Qui peut vous aider</b><ul>{% for a in diag.accompagnateurs %}<li>{{ a }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% if profil.propulse %}<p class="cartouche" style="font-weight:700">{{ profil.propulse }} · pondérations provisoires, à fixer avec Back2Mboa.</p>{% endif %}
+<p class="cartouche">{{ cartouche }}</p>
+{% else %}
+<div class="res-monde">
+  <span>Votre monde idéal est prêt</span>
+  <b>{{ profil.resultat_nombre }}</b>
+  <strong>{{ profil.resultat_nom }} y correspondent déjà</strong>
+</div>
+<div class="carte-grise" style="margin-top:18px">
+  <div class="tete-carte">Ce que vous cherchez<a href="{{ modifier }}">Modifier</a></div>
+  {% for lib, val in lignes %}<div class="resume-ligne"><span>{{ lib }}</span><b>{{ val }}</b></div>{% endfor %}
+</div>
+<p class="cartouche">Nombre de {{ profil.resultat_nom }} donné à titre d’exemple dans ce prototype. {{ cartouche }}</p>
+{% endif %}
+<div class="action mob" style="margin-top:auto"><a class="btn" href="{{ tableau }}">Voir mon tableau de bord</a></div>
+{% endblock %}
+{% block scene %}{% if diag %}<div class="sc-carte">{% include 'onboarding/partials/jauge.html' with valeur=diag.score taille=220 epaisseur=18 police=68 sous='sur 100' sous_police=20 %}<b class="t">{{ titre_score }}</b><span class="meta"><span class="pastille or">Indice déclaré</span></span></div>
+{% else %}<div class="sc-grand"><b>{{ profil.resultat_nombre }}</b><span>{{ profil.resultat_nom }} y correspondent déjà</span></div>{% endif %}{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Voir mon tableau de bord' href=tableau %}</div>{% endblock %}

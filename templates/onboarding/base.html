@@ -1,0 +1,27 @@
+{% load static onboarding %}<!DOCTYPE html>
+<html lang="{{ lang|default:'fr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5536E9">
+<title>{% block titre %}Bienvenue{% endblock %} · AnkadeZ</title>
+<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+<link rel="preload" href="{% static 'onboarding/fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}">
+</head>
+<body class="onb {% block page %}{% endblock %}">
+<div class="cadre">
+  <section class="cote">
+    {% block desk_tete %}<header class="desk-tete desk">
+      <div><span class="marque">{% include 'onboarding/partials/marque.html' %}</span><small>Le passeport de financement des PME</small></div>
+      {% if retour %}<a class="retour" href="{{ retour }}">← Retour</a>{% endif %}
+    </header>{% endblock %}
+    <main class="contenu" id="contenu">{% block contenu %}{% endblock %}</main>
+  </section>
+  <aside class="scene {% block scene_classe %}{% endblock %}" aria-hidden="true">{% block scene %}{% endblock %}</aside>
+  <div class="action">{% block action %}{% endblock %}</div>
+</div>
+{% block apres %}{% endblock %}
+<script src="{% static 'onboarding/onboarding.js' %}" defer></script>
+</body>
+</html>

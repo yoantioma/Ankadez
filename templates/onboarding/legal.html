@@ -1,0 +1,37 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}{% if page == 'conditions' %}Conditions d’utilisation{% else %}Politique de protection des données{% endif %}{% endblock %}
+{% block page %}page-legal{% endblock %}
+{% block desk_tete %}{% endblock %}
+{% block contenu %}
+<div class="intro-tete"><span class="marque">{% include 'onboarding/partials/marque.html' %}</span></div>
+<div class="titre-bloc">
+  <h1>{% if page == 'conditions' %}Conditions d’utilisation{% else %}Politique de protection des données{% endif %}</h1>
+  <p>Version provisoire, en cours de validation juridique. Le texte définitif sera publié avant le lancement commercial.</p>
+</div>
+<div class="legal">
+{% if page == 'conditions' %}
+  <h2>Ce qu’est AnkadeZ</h2>
+  <p>Une plateforme de préparation au financement, de montage multi-sources et de mise en relation consentie entre entreprises et financeurs.</p>
+  <h2>Ce qu’AnkadeZ n’est pas</h2>
+  <p>AnkadeZ n’est ni une banque, ni un conseiller en investissement, ni une plateforme de financement participatif. AnkadeZ ne détient jamais de fonds, n’accorde aucun crédit et ne fait aucun appel public à l’épargne.</p>
+  <h2>Les scores</h2>
+  <ul>
+    <li>L’indice mesure la compatibilité de critères, jamais l’intention d’investir. Aucune probabilité de décision n’est affichée.</li>
+    <li>Le passeport atteste la préparation d’un dossier ; il ne vaut ni agrément, ni recommandation d’investir.</li>
+    <li>Le rang d’un acteur repose sur des faits, jamais sur un paiement.</li>
+  </ul>
+{% else %}
+  <h2>Vos données restent les vôtres</h2>
+  <ul>
+    <li>Vos données sont chiffrées et hébergées selon la loi camerounaise de 2024 sur les données personnelles.</li>
+    <li>Vous choisissez, pièce par pièce, qui voit votre dossier, et vous retirez l’accès quand vous voulez.</li>
+    <li>Chaque financeur et chaque prestataire signe un engagement de confidentialité avant d’ouvrir un dossier.</li>
+  </ul>
+  <h2>Ce que nous demandons</h2>
+  <p>Seuls les champs utiles sont demandés à l’inscription. NIU, RCCM et pièces justificatives ne viennent que plus tard, dans « Finalisez votre profil ». Vous pouvez demander l’export ou la suppression de vos données.</p>
+  <h2>Traçabilité</h2>
+  <p>Chaque consentement est daté et conservé dans votre passeport. Aucun profil nominatif ne part sans votre clic.</p>
+{% endif %}
+  <p><a href="{% url 'onboarding:accueil' %}" style="font-weight:700">← Accueil AnkadeZ</a></p>
+</div>
+{% endblock %}

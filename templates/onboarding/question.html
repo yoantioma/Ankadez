@@ -1,0 +1,35 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}{{ libelle }} · question {{ n }} sur {{ total }}{% endblock %}
+{% block contenu %}
+<div class="barre">
+  <a class="rond" href="{{ plus_tard }}" aria-label="Fermer : continuer plus tard">{% icone 'fermer' 20 %}</a>
+  <div class="progres serre" role="progressbar" aria-valuemin="1" aria-valuemax="{{ total }}" aria-valuenow="{{ n }}" aria-label="Question {{ n }} sur {{ total }}">{% for i in segments %}<i{% if i <= n %} class="ok"{% endif %}></i>{% endfor %}</div>
+</div>
+<div class="q-tete">
+  <span class="surtitre">{{ libelle }} · Question {{ n }} sur {{ total }}</span>
+  <h1 id="q">{{ q.texte }}</h1>
+  <p>{{ q.aide }}</p>
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+<form id="f" method="post" class="q-corps" aria-labelledby="q">{% csrf_token %}
+  {% if q.options %}
+    {% if q.liste %}
+    <div class="choix-liste" role="group" aria-labelledby="q">{% for o in q.options %}<label class="choix carre"><input type="checkbox" name="choix" value="{{ o }}" {% if o in choisis %}checked{% endif %}><span class="lib" style="font-size:14.5px">{{ o }}</span><span class="marqueur">{% icone 'coche' 14 '#FFFFFF' 3 %}</span></label>{% endfor %}</div>
+    {% elif q.multi %}
+    <div class="puces" role="group" aria-labelledby="q">{% for o in q.options %}<label class="puce"><input type="checkbox" name="choix" value="{{ o }}" {% if o in choisis %}checked{% endif %}>{% icone 'coche' 16 '#FFFFFF' 3 %}{{ o }}</label>{% endfor %}</div>
+    {% else %}
+    <div class="choix-liste" role="radiogroup" aria-labelledby="q">{% for o in q.options %}<label class="choix haut"><input type="radio" name="choix" value="{{ o }}" {% if o in choisis %}checked{% endif %} data-auto><span class="lib">{{ o }}</span><span class="marqueur">{% icone 'coche' 14 '#FFFFFF' 3 %}</span></label>{% endfor %}</div>
+    {% endif %}
+  {% endif %}
+  {% for grp in groupes %}
+  <div class="groupe" role="group" aria-labelledby="g-{{ grp.cle }}">
+    <h2 id="g-{{ grp.cle }}">{{ grp.titre }}</h2>
+    <div class="puces">{% for o in grp.options %}<label class="puce"><input type="{% if grp.multi %}checkbox{% else %}radio{% endif %}" name="{{ grp.cle }}" value="{{ o }}" {% if o in grp.choisis %}checked{% endif %}>{% icone 'coche' 16 '#FFFFFF' 3 %}{{ o }}</label>{% endfor %}</div>
+  </div>
+  {% endfor %}
+  {% if q.champ %}<div class="champ" style="padding:0 4px"><label for="champ">{{ q.champ }}</label><input id="champ" name="champ" type="text" value="{{ champ }}" placeholder="Ex. Nyong-et-So’o" required></div>{% endif %}
+</form>
+<div class="action mob" style="margin-top:auto"><button class="btn" type="submit" form="f">Suivant</button><a class="lien-muet lien-second" href="{{ plus_tard }}">Plus tard</a></div>
+{% endblock %}
+{% block scene %}<div class="sc-grand"><b>{{ n }}<small style="font-size:48px;color:#B9B6C8">/{{ total }}</small></b><span>{{ libelle }} · 45 s</span></div>{% endblock %}
+{% block action %}<a class="lien-muet desk" href="{{ plus_tard }}">Plus tard</a><div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Suivant' form_id='f' %}</div>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Vos données restent les vôtres{% endblock %}
+{% block contenu %}
+{% include 'onboarding/partials/barre.html' %}
+<div class="titre-bloc"><h1>Vos données restent les vôtres</h1></div>
+<div class="engagements">
+  <div class="engagement"><span class="ic">{% icone 'cadenas' 22 '#5536E9' %}</span><p>Chiffrées et hébergées selon la loi camerounaise de 2024 sur les données personnelles.</p></div>
+  <div class="engagement"><span class="ic">{% icone 'oeil' 22 '#5536E9' %}</span><p>Vous choisissez qui voit votre dossier, et vous retirez l’accès quand vous voulez.</p></div>
+  <div class="engagement"><span class="ic">{% icone 'bouclier' 22 '#5536E9' %}</span><p>Chaque financeur signe un engagement de confidentialité avant d’ouvrir un dossier.</p></div>
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+<form id="f" method="post" class="accords">{% csrf_token %}
+  <label class="accord"><input type="checkbox" name="cgu" value="1" required><span class="boite">{% icone 'coche' 14 '#FFFFFF' 3 %}</span><span class="lib">J’accepte les <a href="{% url 'onboarding:conditions' %}" target="_blank" rel="noopener">conditions d’utilisation</a></span></label>
+  <label class="accord"><input type="checkbox" name="donnees" value="1" required><span class="boite">{% icone 'coche' 14 '#FFFFFF' 3 %}</span><span class="lib">J’accepte la <a href="{% url 'onboarding:donnees' %}" target="_blank" rel="noopener">politique de protection des données</a></span></label>
+  {% if nda %}<label class="accord"><input type="checkbox" name="nda" value="1" required><span class="boite">{% icone 'coche' 14 '#FFFFFF' 3 %}</span><span class="lib">Je signe l’engagement de confidentialité (NDA) et je respecte le secret bancaire</span></label>{% endif %}
+</form>
+<div class="action mob" style="margin-top:auto"><button class="btn" type="submit" form="f">Accepter et continuer</button></div>
+{% endblock %}
+{% block scene %}
+<div class="sc-liste"><span class="ic" style="width:56px;height:56px;border-radius:18px;background:#F1EEFE;display:flex;align-items:center;justify-content:center">{% icone 'bouclier' 28 '#5536E9' %}</span><b>Consentement pièce par pièce</b><small style="margin-top:-6px">Révocable à tout moment, depuis vos paramètres.</small></div>
+{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Accepter et continuer' form_id='f' %}</div>{% endblock %}

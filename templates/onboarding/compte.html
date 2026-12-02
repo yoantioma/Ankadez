@@ -1,0 +1,32 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Créez votre compte{% endblock %}
+{% block contenu %}
+{% include 'onboarding/partials/barre.html' %}
+<div class="titre-bloc">
+  <h1>Créez votre compte</h1>
+  <p>Entrez votre numéro : vous recevrez un code. Aucun mot de passe à retenir.</p>
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+<form id="f" method="post" class="pile" novalidate>{% csrf_token %}
+  <div class="tel">
+    <label class="sr" for="indicatif">Indicatif</label>
+    <select class="indicatif" id="indicatif" name="indicatif">{% for code, pays in indicatifs %}<option value="{{ code }}" {% if code == indicatif %}selected{% endif %}>{{ pays }} {{ code }}</option>{% endfor %}</select>
+    <label class="sr" for="numero">Numéro de téléphone</label>
+    <input class="saisie" id="numero" name="numero" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="6 77 12 34 56" value="{{ numero }}" required>
+  </div>
+  <div class="bascule" role="radiogroup" aria-label="Recevoir le code">
+    <label><input type="radio" name="canal" value="sms" {% if canal == 'sms' %}checked{% endif %}>Par SMS</label>
+    <label><input type="radio" name="canal" value="whatsapp" {% if canal != 'sms' %}checked{% endif %}>Par WhatsApp</label>
+  </div>
+  <div class="mob" style="margin-top:4px"><button class="btn" type="submit">Recevoir le code</button></div>
+  <div class="ou"><i></i><span>ou</span><i></i></div>
+  <a class="btn btn-contour" href="{% url 'onboarding:compte_google' profil.cle %}">{% icone 'globe' 20 '#15132B' %}Continuer avec Google</a>
+  <a class="btn btn-contour" href="{% url 'onboarding:compte_email' profil.cle %}">{% icone 'mail' 20 '#15132B' %}Continuer avec un e-mail</a>
+</form>
+<p class="mention-bas">Votre numéro sert uniquement à sécuriser votre compte. Il n’est jamais partagé sans votre accord.</p>
+{% endblock %}
+{% block scene %}
+<div class="sc-liste"><b>Votre compte</b><small>Aucun mot de passe à retenir</small>
+  <ul><li>{% icone 'telephone' 20 '#5536E9' %}Numéro vérifié</li><li>{% icone 'cadenas' 20 '#5536E9' %}Connexion depuis ce navigateur</li><li>{% icone 'fichier' 20 '#5536E9' %}Profil à compléter</li></ul></div>
+{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Recevoir le code' form_id='f' %}</div>{% endblock %}

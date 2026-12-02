@@ -1,0 +1,35 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Parlons de vous{% endblock %}
+{% block contenu %}
+{% include 'onboarding/partials/barre.html' %}
+<div class="titre-bloc">
+  <h1>Parlons de vous</h1>
+  {% if particulier %}<p>Pour vous montrer des montants dans votre devise et des opportunités qui vous ressemblent.</p>
+  {% else %}<p>Ces informations restent privées tant que vous ne partagez pas votre profil.</p>{% endif %}
+</div>
+{% if form.errors %}<p class="erreur" role="alert">Vérifiez les champs en rouge.</p>{% endif %}
+<form id="f" method="post" class="champs" novalidate>{% csrf_token %}
+  <div class="rang">
+    {% include 'onboarding/partials/champ.html' with f=form.prenom auto='given-name' %}
+    {% include 'onboarding/partials/champ.html' with f=form.nom auto='family-name' %}
+  </div>
+  {% include 'onboarding/partials/champ.html' with f=form.email auto='email' type='email' %}
+  {% if particulier %}
+    {% include 'onboarding/partials/champ.html' with f=form.pays %}
+    {% include 'onboarding/partials/champ.html' with f=form.devise %}
+    {% include 'onboarding/partials/champ.html' with f=form.ville_origine %}
+  {% else %}
+    {% include 'onboarding/partials/champ.html' with f=form.fonction auto='organization-title' %}
+    {% include 'onboarding/partials/champ.html' with f=form.structure auto='organization' %}
+    {% include 'onboarding/partials/champ.html' with f=form.ville %}
+  {% endif %}
+  {% include 'onboarding/partials/champ.html' with f=form.code_invitation %}
+  <button class="btn mob" type="submit" style="margin-top:14px">Continuer</button>
+</form>
+<p class="mention-bas" style="margin-top:14px">NIU, RCCM et pièces justificatives ne sont demandés que plus tard, dans « Finalisez votre profil ».</p>
+{% endblock %}
+{% block scene %}
+<div class="sc-liste"><b>Profil · {{ profil.libelle }}</b><small>{% if etat.infos %}{{ etat.infos.prenom }} {{ etat.infos.nom }}{% else %}Vos informations de base{% endif %}</small>
+  <ul><li class="ok"><i>{% icone 'coche' 12 '#FFFFFF' 3 %}</i>{% if etat.mode_compte == 'telephone' %}Numéro vérifié{% else %}Compte vérifié{% endif %}</li><li><i></i>Informations de base</li><li><i></i>Pièces justificatives</li></ul></div>
+{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Continuer' form_id='f' %}</div>{% endblock %}

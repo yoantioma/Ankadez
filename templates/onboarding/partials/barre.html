@@ -1,0 +1,7 @@
+{% load onboarding %}<div class="barre">
+  <a class="rond mob" href="{{ retour }}" aria-label="Retour">{% icone 'retour' 22 %}</a>
+  <div class="progres" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{ etape }}" aria-label="Étape {{ etape }} sur 3">
+    <i class="ok"></i><i{% if etape >= 2 %} class="ok"{% endif %}></i><i{% if etape >= 3 %} class="ok"{% endif %}></i>
+  </div>
+  <span class="etape-txt">Étape {{ etape }} sur 3</span>
+</div>

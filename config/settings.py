@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'apps.investissement',
     'apps.offres',
     'apps.core',
+    'apps.onboarding',
 ]
 
 MIDDLEWARE = [
@@ -121,6 +122,19 @@ if env_bool('DJANGO_SECURE_SSL', False):
     SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_HSTS_SECONDS > 0
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
+
+# E-mails (codes de connexion à 6 chiffres). En local sans serveur SMTP, les e-mails s’affichent dans la console.
+EMAIL_BACKEND = os.environ.get('DJANGO_EMAIL_BACKEND') or (
+    'django.core.mail.backends.smtp.EmailBackend' if os.environ.get('EMAIL_HOST') or not DEBUG
+    else 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
+EMAIL_USE_SSL = env_bool('EMAIL_USE_SSL', False)
+EMAIL_TIMEOUT = 15
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'AnkadeZ <noreply@localhost>')
 
 LOGGING = {
     'version': 1,

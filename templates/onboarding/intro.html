@@ -1,0 +1,19 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}{{ nom }} · {{ profil.libelle }}{% endblock %}
+{% block page %}page-intro{% endblock %}
+{% block contenu %}
+<div class="intro-tete mob">
+  <span class="marque">{% include 'onboarding/partials/marque.html' %}</span>
+  {% if not dernier %}<a class="lien-muet" href="{{ passer }}">Passer</a>{% endif %}
+</div>
+<div class="hero-zone">{% include visuel %}</div>
+<div class="intro-texte">
+  <div class="points" aria-label="Écran {{ n }} sur {{ total }}">{% for i in points %}<i{% if i == n %} class="ok"{% endif %}></i>{% endfor %}</div>
+  <p class="kicker-desk desk">{{ profil.libelle }} · {{ nom }}</p>
+  <h1>{{ titre }}</h1>
+  <p>{{ texte }}</p>
+  {% if not dernier %}<p class="desk" style="margin-top:18px"><a href="{{ passer }}" style="font-weight:700">Passer l’introduction</a></p>{% endif %}
+</div>
+{% endblock %}
+{% block scene %}{% include visuel %}{% endblock %}
+{% block action %}{% if dernier %}{% include 'onboarding/partials/bouton.html' with texte='Créer mon compte' href=suite %}{% else %}{% include 'onboarding/partials/bouton.html' with texte='Suivant' href=suite %}{% endif %}{% endblock %}

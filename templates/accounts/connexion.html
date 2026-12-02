@@ -10,14 +10,14 @@
   </div>
   <div class="ob-r" style="max-width:560px">
     <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--t2)"><span>Se connecter</span><a href="{% url 'accounts:inscription' %}">Créer un compte</a></div>
-    <h1 style="font-size:32px">Connexion</h1>
+    <h1 style="font-size:32px">Connexion par mot de passe</h1>
     <form method="post" class="form" novalidate data-loader="Ouverture de votre espace…">{% csrf_token %}
       {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors|join:' ' }}</div>{% endif %}
       {% for f in form %}{% include 'partials/champ.html' with f=f %}{% endfor %}
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn p lg w" type="submit">Se connecter {% ic 'fleche-d' 16 %}</button>
     </form>
-    <a class="btn t" href="{% url 'core:landing' %}">Revenir à l’accueil</a>
+    <a class="btn t" href="{% url 'accounts:connexion' %}">Recevoir plutôt un code par e-mail</a>
   </div>
 </div>
 {% endblock %}

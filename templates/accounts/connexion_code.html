@@ -1,0 +1,46 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Connexion{% endblock %}
+{% block page %}page-code{% endblock %}
+{% block desk_tete %}<header class="desk-tete desk">
+  <div><span class="marque">{% include 'onboarding/partials/marque.html' %}</span><small>Le passeport de financement des PME</small></div>
+  <a class="retour" href="{% url 'core:landing' %}">← Accueil</a>
+</header>{% endblock %}
+{% block contenu %}
+<div class="intro-tete mob"><span class="marque">{% include 'onboarding/partials/marque.html' %}</span><a class="lien-muet" href="{% url 'onboarding:accueil' %}">Créer un compte</a></div>
+{% if etape == 'code' %}
+<div class="titre-bloc" style="padding-top:22px">
+  <h1>Entrez le code</h1>
+  <p>Si un compte existe pour <b style="color:#15132B">{{ email }}</b>, un code à 6 chiffres vient d’y être envoyé. Il expire dans 10 minutes. <a href="?changer=1{% if next %}&next={{ next|urlencode }}{% endif %}" style="font-weight:700">Modifier</a></p>
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% elif info %}<p class="note" role="status">{{ info }}</p>{% endif %}
+<form id="f" method="post" data-code>{% csrf_token %}
+  <input type="hidden" name="action" value="verifier"><input type="hidden" name="next" value="{{ next }}">
+  <label class="sr" for="code">Code à 6 chiffres</label>
+  <input class="code-saisie" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-code-saisie>
+  <div class="cases-code" data-cases>{% for i in cases %}<div class="case-code{% if forloop.first %} active{% endif %}"></div>{% endfor %}</div>
+</form>
+<form method="post" class="renvoyer" data-renvoyer-form>{% csrf_token %}
+  <input type="hidden" name="action" value="renvoyer"><input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="next" value="{{ next }}">
+  <span data-renvoyer data-attente="{{ attente }}">{% if attente %}Renvoyer le code dans <b data-compte>0:{{ attente|stringformat:'02d' }}</b>{% else %}<button type="submit">Renvoyer le code</button>{% endif %}</span>
+</form>
+<p class="mention-bas">Pas reçu ? Vérifiez vos courriers indésirables. L’équipe AnkadeZ ne vous demandera jamais ce code.</p>
+<div class="action mob" style="padding-top:8px"><button class="btn" type="submit" form="f">Se connecter</button></div>
+{% else %}
+<div class="titre-bloc" style="padding-top:22px">
+  <h1>Content de vous revoir</h1>
+  <p>Entrez votre adresse e-mail : vous recevrez un code à 6 chiffres. Aucun mot de passe à retenir.</p>
+</div>
+{% if erreur %}<p class="erreur" role="alert">{{ erreur }}</p>{% endif %}
+<form id="f" method="post" class="pile" novalidate>{% csrf_token %}
+  <input type="hidden" name="action" value="envoyer"><input type="hidden" name="next" value="{{ next }}">
+  <label class="sr" for="email">Adresse e-mail</label>
+  <input class="saisie" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.cm" value="{{ email }}" required autofocus>
+  <button class="btn mob" type="submit">Recevoir le code</button>
+  <div class="ou"><i></i><span>ou</span><i></i></div>
+  <a class="btn btn-contour" href="{% url 'accounts:connexion_mdp' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% icone 'cadenas' 20 '#15132B' %}Se connecter avec un mot de passe</a>
+</form>
+<p class="mention-bas">Pas encore de compte ? <a href="{% url 'onboarding:accueil' %}" style="font-weight:700">Créer un compte</a></p>
+{% endif %}
+{% endblock %}
+{% block scene %}<div class="sc-bulle"><small>E-mail · AnkadeZ</small><p>Votre code AnkadeZ : 481 205. Il expire dans 10 minutes. Ne le partagez avec personne.</p><em>Exemple</em></div>{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% if etape == 'code' %}{% include 'onboarding/partials/bouton.html' with texte='Se connecter' form_id='f' %}{% else %}{% include 'onboarding/partials/bouton.html' with texte='Recevoir le code' form_id='f' %}{% endif %}</div>{% endblock %}

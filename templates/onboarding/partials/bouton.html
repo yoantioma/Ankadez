@@ -1,0 +1,1 @@
+{% load onboarding %}{% if href %}<a class="btn" href="{{ href }}">{% else %}<button class="btn" type="submit"{% if form_id %} form="{{ form_id }}"{% endif %}>{% endif %}<span>{{ texte }}</span><span class="fleche">{% icone 'fleche' 28 '#FFFFFF' 2.6 %}</span>{% if href %}</a>{% else %}</button>{% endif %}

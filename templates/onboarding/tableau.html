@@ -1,0 +1,51 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Tableau de bord{% endblock %}
+{% block page %}page-tableau{% endblock %}
+{% block desk_tete %}{% endblock %}
+{% block contenu %}
+<div style="max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;flex:1">
+<header class="tb-tete">
+  <span class="marque">{% include 'onboarding/partials/marque.html' %}</span>
+  <span class="avatar" aria-label="{{ etat.infos.prenom }} {{ etat.infos.nom }}">{{ etat.infos.prenom|first|upper }}{{ etat.infos.nom|first|upper }}</span>
+</header>
+<div class="tb-bonjour">
+  <h1>Bonjour {{ etat.infos.prenom }}</h1>
+  <p>{{ profil.nom }}{% if etat.sous_profil %} · {{ etat.sous_profil }}{% endif %}{% if etat.infos.structure %} · {{ etat.infos.structure }}{% endif %}{% if not perso and profil.questions %} · tableau de bord générique{% endif %}</p>
+</div>
+
+<section class="finalisez" aria-label="Finalisez votre profil">
+  <div class="haut"><strong>Finalisez votre profil : {{ faites }} sur 3</strong></div>
+  <div class="mini-progres">{% for t, ok in taches %}<i{% if ok %} class="ok"{% endif %}></i>{% endfor %}</div>
+  <ul>{% for t, ok in taches %}<li{% if ok %} class="ok"{% endif %}><i>{% if ok %}{% icone 'coche' 12 '#15132B' 3 %}{% endif %}</i>{{ t }}</li>{% endfor %}</ul>
+  {% if not profil.questions %}<a href="{{ choisir }}">Choisir un profil quand vous êtes prêt →</a>
+  {% elif not perso %}<a href="{{ reprendre }}">{% if profil.mode == 'diagnostic' %}Faire le diagnostic en 45 s →{% else %}Décrire mon monde idéal en 45 s →{% endif %}</a>{% endif %}
+</section>
+{% if espace %}<div style="padding:14px 16px 0"><a class="btn" href="{{ espace }}">Ouvrir mon espace AnkadeZ</a></div>{% endif %}
+
+{% if perso and diag %}
+<p class="tb-section">{{ profil.arrivee.0 }}</p>
+<div class="tb-score">
+  {% include 'onboarding/partials/jauge.html' with valeur=diag.score taille=96 epaisseur=10 police=28 %}
+  <div class="txt"><b>{{ diag.lecture }}</b><span>Indice déclaré, calculé sur vos réponses.</span></div>
+</div>
+<p class="tb-section">{{ profil.arrivee.1 }}</p>
+<div class="carte-grise" style="margin-top:0">{% for a in diag.actions %}<div class="action-ligne"{% if forloop.first %} style="border-top:none"{% endif %}><span class="num">{{ forloop.counter }}</span><span class="lib">{{ a.texte }}</span><span class="gain">+{{ a.gain }} pts</span></div>{% endfor %}</div>
+<p class="tb-section">{{ profil.arrivee.2 }}</p>
+<div class="tb-cartes"><div class="tb-carte vide"><span class="ic">{% icone 'fichier' 22 '#5536E9' %}</span><span class="txt"><b>Bientôt ici</b><span>La liste se remplit à partir de vos réponses et des pièces que vous chargerez.</span></span></div></div>
+<p class="cartouche">{{ cartouche }}</p>
+{% elif perso %}
+<p class="tb-section">{{ profil.arrivee.0 }}</p>
+<div class="res-monde" style="margin-top:0"><span>Votre monde idéal</span><b>{{ profil.resultat_nombre }}</b><strong>{{ profil.resultat_nom }} y correspondent déjà</strong></div>
+<div class="carte-grise" style="margin-top:12px">
+  <div class="tete-carte">Ce que vous cherchez<a href="{{ reprendre }}">Modifier</a></div>
+  {% for lib, val in lignes %}<div class="resume-ligne"><span>{{ lib }}</span><b>{{ val }}</b></div>{% endfor %}
+</div>
+<p class="tb-section">Ensuite</p>
+<div class="tb-cartes">{% for a in profil.arrivee|slice:'1:' %}<div class="tb-carte vide"><span class="ic">{% icone profil.cle 22 '#5536E9' %}</span><span class="txt"><b>{{ a }}</b><span>Se remplit à partir de votre monde idéal.</span></span></div>{% endfor %}</div>
+<p class="cartouche">Chiffres donnés à titre d’exemple dans ce prototype. {{ cartouche }}</p>
+{% else %}
+<p class="tb-section">Ce que vous verrez en premier</p>
+<div class="tb-cartes">{% for a in profil.arrivee %}<div class="tb-carte vide"><span class="ic">{% icone profil.cle 22 '#5536E9' %}</span><span class="txt"><b>{{ a }}</b><span>{% if not profil.questions %}Disponible quand vous aurez choisi un profil.{% elif profil.mode == 'diagnostic' %}Apparaît après le diagnostic de 45 secondes.{% else %}Apparaît quand votre monde idéal est décrit.{% endif %}</span></span></div>{% endfor %}</div>
+{% endif %}
+</div>
+{% endblock %}

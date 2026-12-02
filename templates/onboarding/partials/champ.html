@@ -1,0 +1,6 @@
+<div class="champ{% if f.errors %} invalide{% endif %}">
+  <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+  {% if f.field.choices %}<select id="{{ f.id_for_label }}" name="{{ f.html_name }}">{% for v, l in f.field.choices %}<option value="{{ v }}" {% if f.value|stringformat:'s' == v|stringformat:'s' %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  {% else %}<input id="{{ f.id_for_label }}" name="{{ f.html_name }}" type="{{ type|default:'text' }}" value="{{ f.value|default_if_none:'' }}"{% if f.field.widget.attrs.placeholder %} placeholder="{{ f.field.widget.attrs.placeholder }}"{% endif %}{% if f.field.widget.attrs.readonly %} readonly aria-readonly="true"{% endif %}{% if auto %} autocomplete="{{ auto }}"{% endif %}{% if f.field.required %} required aria-required="true"{% endif %}{% if f.errors %} aria-invalid="true" aria-describedby="{{ f.id_for_label }}-err"{% endif %}>{% endif %}
+  {% if f.errors %}<span class="err" id="{{ f.id_for_label }}-err">{% if f.field.required and not f.value %}Ce champ est obligatoire.{% else %}{{ f.errors.0 }}{% endif %}</span>{% endif %}
+</div>

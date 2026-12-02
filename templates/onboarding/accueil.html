@@ -1,0 +1,131 @@
+{% extends 'onboarding/base.html' %}{% load onboarding %}
+{% block titre %}Choisissez votre profil{% endblock %}
+{% block page %}page-accueil{% endblock %}
+
+{% block desk_tete %}<header class="desk-tete desk"><h1 style="font-size:40px;font-weight:800;letter-spacing:-0.04em;color:#5536E9;text-transform:uppercase;line-height:1">Qui êtes-vous&nbsp;?</h1>
+  <div class="langues" aria-label="Langue"><a href="{% url 'onboarding:langue' 'fr' %}" class="{% if lang != 'en' %}actif{% endif %}" hreflang="fr">FR</a><span class="sep">/</span><a href="{% url 'onboarding:langue' 'en' %}" class="{% if lang == 'en' %}actif{% endif %}" hreflang="en">EN</a></div>
+</header>{% endblock %}
+
+{% block contenu %}
+{# ---------- Téléphone ---------- #}
+<div class="mob">
+  <div class="acc-tete">
+    <div>
+      <span class="marque grande">{% include 'onboarding/partials/marque.html' %}</span>
+      <div class="acc-pays">Cameroun<span class="pays-puce">{% icone 'suivant' 14 '#FFFFFF' 3 %}</span></div>
+    </div>
+    <div class="langues" aria-label="Langue"><a href="{% url 'onboarding:langue' 'fr' %}" class="{% if lang != 'en' %}actif{% endif %}" hreflang="fr">FR</a><span class="sep">/</span><a href="{% url 'onboarding:langue' 'en' %}" class="{% if lang == 'en' %}actif{% endif %}" hreflang="en">EN</a></div>
+  </div>
+  {% if lang == 'en' %}<p class="bandeau-lang" lang="en">English is saved for your whole journey. The English content is on its way: the screens are shown in French for now.</p>{% endif %}
+  <div class="acc-accroche">
+    <h1>{{ tagline }}</h1>
+    <p>Choisissez votre profil&nbsp;: le parcours s’adapte à vous.</p>
+  </div>
+
+  <div class="tuiles">
+    <a class="tuile" href="?profil=pme" data-profil="pme">
+      <div class="tuile-visuel lav">
+        {% include 'onboarding/partials/jauge.html' with valeur=72 taille=96 epaisseur=10 police=28 %}
+        <span class="pastille" style="position:absolute;right:14px;top:14px">+16</span>
+      </div>
+      <div class="tuile-txt"><strong>{{ tuiles.0.tuile }}</strong><span>{{ tuiles.0.tuile_sous }}</span></div>
+    </a>
+    <a class="tuile" href="?profil=investisseur" data-profil="investisseur">
+      <div class="tuile-visuel or">
+        <div class="carte-mini" style="top:28px;transform:rotate(-4deg)">Agro · 180 M<span class="pastille or">A</span></div>
+        <div class="carte-mini" style="top:78px;transform:rotate(3deg)">Énergie · 95 M<span class="pastille or">B+</span></div>
+      </div>
+      <div class="tuile-txt"><strong>{{ tuiles.1.tuile }}</strong><span>{{ tuiles.1.tuile_sous }}</span></div>
+    </a>
+  </div>
+
+  <div class="recherche" role="search">
+    {% icone 'recherche' 22 '#15132B' %}
+    <label class="sr" for="filtre">Quel est votre profil ?</label>
+    <input id="filtre" type="search" placeholder="Quel est votre profil ?" autocomplete="off" data-filtre>
+    <button type="button" aria-label="Rechercher" data-filtre-go>{% icone 'suivant' 18 '#FFFFFF' 3 %}</button>
+  </div>
+
+  <nav class="liste-profils" aria-label="Autres profils">
+    {% for p in liste %}
+    <a class="ligne-profil" data-nom="{{ p.libelle|lower }} {{ p.liste_sous|lower }}" {% if p.sous_profils %}href="?profil={{ p.cle }}" data-profil="{{ p.cle }}"{% else %}href="{% url 'onboarding:intro' p.cle 1 %}"{% endif %}>
+      <span class="ic">{% icone p.cle 24 '#15132B' %}</span>
+      <span class="corps"><span class="txt"><strong>{{ p.libelle }}</strong><span>{{ p.liste_sous }}</span></span>{% icone 'suivant' 20 '#B9B6C8' %}</span>
+    </a>
+    {% endfor %}
+    <p class="aucun-profil" hidden data-aucun>Aucun profil ne correspond. Essayez « Je découvre ».</p>
+  </nav>
+
+  <div class="casquettes">{% icone 'casquettes' 20 '#5536E9' %}<p>Plusieurs casquettes ? Vous pourrez ajouter d’autres profils plus tard, dans les paramètres.</p></div>
+
+  <a class="badge-ir" href="?profil=pme" data-profil="pme">
+    <span class="cercle"></span>
+    <strong>Obtenez votre badge Investment-Ready</strong>
+    <span>Un dossier vérifié une fois, présentable à tous les financeurs.</span>
+    <span class="fiche"><b>Finaliser le profil</b><span class="mini-progres"><i></i><i></i><i></i></span><small>0 sur 3 réalisé</small></span>
+  </a>
+
+  <p class="deja">Déjà inscrit ? <a href="{% url 'accounts:connexion' %}">Se connecter</a></p>
+</div>
+
+{# ---------- Ordinateur ---------- #}
+<div class="desk" style="padding:12px 24px 0">
+  <p style="font-size:22px;line-height:1.5;margin-bottom:22px">{{ tagline }}</p>
+  {% if lang == 'en' %}<p class="bandeau-lang" lang="en" style="margin:0 0 16px">English is saved for your whole journey. The English content is on its way: the screens are shown in French for now.</p>{% endif %}
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px" role="radiogroup" aria-label="Votre profil">
+    {% for p in grille %}
+    <a class="choix" style="min-height:48px;padding:6px 12px;gap:10px" data-grille="{{ p.cle }}" {% if p.sous_profils %}href="?profil={{ p.cle }}" data-profil="{{ p.cle }}"{% else %}href="{% url 'onboarding:intro' p.cle 1 %}"{% endif %}>
+      {% icone p.cle 18 '#15132B' %}<span class="lib" style="font-size:14.5px;color:#15132B">{{ p.libelle }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p style="margin-top:18px;font-size:14px;color:#8B889C;line-height:1.5">Plusieurs casquettes ? Vous pourrez ajouter d’autres profils plus tard, dans les paramètres.</p>
+  <p style="margin-top:28px;font-size:14px;color:#55526A">Déjà inscrit ? <a href="{% url 'accounts:connexion' %}" style="font-weight:700">Se connecter</a></p>
+  <div style="margin-top:28px"><span class="marque" style="font-size:28px">{% include 'onboarding/partials/marque.html' %}</span><small style="display:block;margin-top:6px;font-size:13px;color:#8B889C;font-weight:600">Le passeport de financement des PME</small></div>
+</div>
+{% endblock %}
+
+{% block scene_classe %}sombre{% endblock %}
+{% block scene %}
+<div class="sc-accueil">
+  <div><p class="sc-titre">Prouvez. Matchez. Financez.</p><p class="sc-sous">Moins de 3 minutes pour arriver sur un tableau de bord fait pour vous.</p></div>
+  <div class="sc-carte">
+    {% include 'onboarding/partials/jauge.html' with valeur=78 taille=150 epaisseur=14 police=46 sous='sur 100' sous_police=16 %}
+    <b class="t">Score de bancabilité</b>
+    <span class="meta">62 → 78 <span class="pastille lav">+16 pts ce mois</span></span>
+  </div>
+</div>
+{% endblock %}
+
+{% block action %}<a class="btn desk" href="?profil=pme" data-profil="pme" data-commencer><span>Commencer</span><span class="fleche">{% icone 'fleche' 28 '#FFFFFF' 2.6 %}</span></a>{% endblock %}
+
+{% block apres %}
+{# Étape 2 : précision du profil (feuille qui glisse du bas). Sautée pour Diaspora, Investisseur particulier et Je découvre. #}
+<div class="voile{% if ouvert %} ouvert{% endif %}" data-voile></div>
+{% for cle, p in profils.items %}{% if p.sous_profils %}
+<form method="post" action="{% url 'onboarding:accueil' %}" class="feuille{% if ouvert == cle %} ouverte{% endif %}" id="feuille-{{ cle }}" data-feuille="{{ cle }}" role="dialog" aria-modal="true" aria-labelledby="ft-{{ cle }}">
+  {% csrf_token %}<input type="hidden" name="profil" value="{{ cle }}">
+  <div class="poignee"></div>
+  <div class="feuille-tete">
+    <span class="ic">{% icone cle 24 '#5536E9' %}</span>
+    <div><h2 id="ft-{{ cle }}">{{ p.libelle }}</h2><p>{{ p.sous_titre }}</p></div>
+    <a class="rond fermer" href="{% url 'onboarding:accueil' %}" aria-label="Fermer" data-fermer>{% icone 'fermer' 18 %}</a>
+  </div>
+  {% if erreur and ouvert == cle %}<p class="erreur" style="margin:0" role="alert">{{ erreur }}</p>{% endif %}
+  <fieldset class="choix-liste" style="border:0;margin:0;padding:0">
+    <legend class="sr">{{ p.sous_titre }}</legend>
+    {% for s in p.sous_profils %}
+    <label class="choix"><input type="radio" name="sous_profil" value="{{ s }}" {% if ouvert == cle and selection == s %}checked{% elif not selection and forloop.first and ouvert == cle %}{% endif %} required><span class="lib">{{ s }}</span><span class="marqueur">{% icone 'coche' 14 '#FFFFFF' 3 %}</span></label>
+    {% endfor %}
+  </fieldset>
+  {% if p.domaines %}
+  <div class="sous-titre-feuille"><b>Vos domaines d’intervention</b><span>Plusieurs choix</span></div>
+  <fieldset class="puces" style="border:0;margin:0;padding:0">
+    <legend class="sr">Vos domaines d’intervention</legend>
+    {% for d in p.domaines %}<label class="puce" style="min-height:40px;font-size:14px;padding:0 14px"><input type="checkbox" name="domaines" value="{{ d }}" {% if d in domaines_sel %}checked{% endif %}>{% icone 'coche' 14 '#FFFFFF' 3 %}{{ d }}</label>{% endfor %}
+  </fieldset>
+  {% endif %}
+  <div style="margin-top:8px"><button class="btn" type="submit">Continuer</button></div>
+</form>
+{% endif %}{% endfor %}
+{% endblock %}

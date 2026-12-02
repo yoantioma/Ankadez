@@ -34,6 +34,7 @@ class User(AbstractUser):
         INVESTISSEUR = 'investisseur', 'Investisseur'
         PARTENAIRE = 'partenaire', 'Structure d’accompagnement'
         INSTITUTION = 'institution', 'Institution'
+        VISITEUR = 'visiteur', 'Visiteur (je découvre)'
         ADMIN = 'admin', 'Administrateur'
 
     username = None
