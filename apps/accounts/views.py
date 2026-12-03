@@ -82,7 +82,7 @@ def connexion(request):
                 erreur = str(e)
                 etape = 'code' if codes.email_en_attente(request, 'connexion') else 'email'
     return render(request, 'accounts/connexion_code.html', {
-        'etape': etape, 'email': email or '', 'erreur': erreur, 'info': info, 'cases': range(6),
+        'retour': reverse('core:landing'), 'photo': 'img/recit/agricultrice.webp', 'etape': etape, 'email': email or '', 'erreur': erreur, 'info': info, 'cases': range(6),
         'attente': min(codes.attente_restante(request), 59), 'next': request.POST.get('next') or request.GET.get('next', '')})
 
 

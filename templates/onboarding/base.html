@@ -1,5 +1,5 @@
 {% load static onboarding %}<!DOCTYPE html>
-<html lang="{{ lang|default:'fr' }}">
+<html lang="{{ lang|default:'fr' }}" class="mise-{{ mise|default:'a' }}{% if erreur or form.errors %} sans-anim{% endif %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,17 +8,16 @@
 <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
 <link rel="preload" href="{% static 'onboarding/fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'onboarding/onboarding.css' %}">
+<link rel="stylesheet" href="{% static 'onboarding/animations.css' %}">
 </head>
 <body class="onb {% block page %}{% endblock %}">
 <div class="cadre">
   <section class="cote">
-    {% block desk_tete %}<header class="desk-tete desk">
-      <div><span class="marque">{% include 'onboarding/partials/marque.html' %}</span><small>Le passeport de financement des PME</small></div>
-      {% if retour %}<a class="retour" href="{{ retour }}">← Retour</a>{% endif %}
-    </header>{% endblock %}
+    {% block desk_tete %}<div class="bande desk"><p class="bande-titre" role="heading" aria-level="1"><span>{% block h1 %}{% endblock %}</span></p></div>{% endblock %}
     <main class="contenu" id="contenu">{% block contenu %}{% endblock %}</main>
+    {% block pied %}<footer class="pied desk"><div><span class="marque">{% include 'onboarding/partials/marque.html' %}</span><small>Le passeport de financement des PME</small></div>{% if retour %}<a class="retour" href="{{ retour }}">← Retour</a>{% endif %}</footer>{% endblock %}
   </section>
-  <aside class="scene {% block scene_classe %}{% endblock %}" aria-hidden="true">{% block scene %}{% endblock %}</aside>
+  <aside class="scene ton-{% block ton %}{{ ton|default:'lavande' }}{% endblock %}" aria-hidden="true">{% block composition %}<div class="compo">{% include 'onboarding/partials/photo.html' %}<div class="compo-carte">{% block scene %}{% endblock %}</div></div>{% endblock %}</aside>
   <div class="action">{% block action %}{% endblock %}</div>
 </div>
 {% block apres %}{% endblock %}

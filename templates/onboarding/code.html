@@ -1,5 +1,6 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}Entrez le code{% endblock %}
+{% block h1 %}Entrez le code{% endblock %}
 {% block page %}page-code{% endblock %}
 {% block contenu %}
 {% include 'onboarding/partials/barre.html' %}
@@ -17,5 +18,5 @@
 <p class="note">Prototype : aucun SMS ni message WhatsApp n’est encore envoyé. Saisissez 6 chiffres de votre choix.</p>
 <div class="clavier mob" data-clavier>{% for t in touches %}{% if t %}<button type="button" data-touche="{{ t }}" aria-label="{% if t == '⌫' %}Effacer{% else %}{{ t }}{% endif %}">{{ t }}</button>{% else %}<span></span>{% endif %}{% endfor %}</div>
 {% endblock %}
-{% block scene %}<div class="sc-bulle"><small>{{ canal }} · AnkadeZ</small><p>Votre code AnkadeZ : 481 205. Il expire dans 10 minutes. Ne le partagez avec personne.</p><em>Exemple</em></div>{% endblock %}
+{% block scene %}<div class="sc-liste"><small>Votre compte</small><ul><li class="ok"><i>{% icone 'coche' 12 '#FFFFFF' 3 %}</i>Numéro vérifié</li><li class="ok"><i>{% icone 'coche' 12 '#FFFFFF' 3 %}</i>Aucun mot de passe à retenir</li><li class="ok"><i>{% icone 'coche' 12 '#FFFFFF' 3 %}</i>Connexion depuis ce navigateur</li><li><i></i>Profil à compléter</li></ul></div>{% endblock %}
 {% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Vérifier' form_id='f' %}</div>{% endblock %}

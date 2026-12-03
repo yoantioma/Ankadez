@@ -1,5 +1,6 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}{% if envoye %}Entrez le code{% else %}Continuer avec un e-mail{% endif %}{% endblock %}
+{% block h1 %}{% if envoye %}Entrez le code{% else %}Continuer avec un e-mail{% endif %}{% endblock %}
 {% block page %}page-code{% endblock %}
 {% block contenu %}
 {% include 'onboarding/partials/barre.html' %}

@@ -1,5 +1,6 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}{{ libelle }} · question {{ n }} sur {{ total }}{% endblock %}
+{% block h1 %}{{ q.texte }}{% endblock %}
 {% block contenu %}
 <div class="barre">
   <a class="rond" href="{{ plus_tard }}" aria-label="Fermer : continuer plus tard">{% icone 'fermer' 20 %}</a>
@@ -29,7 +30,8 @@
   {% endfor %}
   {% if q.champ %}<div class="champ" style="padding:0 4px"><label for="champ">{{ q.champ }}</label><input id="champ" name="champ" type="text" value="{{ champ }}" placeholder="Ex. Nyong-et-So’o" required></div>{% endif %}
 </form>
+<p class="plus-tard-desk desk"><a href="{{ plus_tard }}">Plus tard</a></p>
 <div class="action mob" style="margin-top:auto"><button class="btn" type="submit" form="f">Suivant</button><a class="lien-muet lien-second" href="{{ plus_tard }}">Plus tard</a></div>
 {% endblock %}
-{% block scene %}<div class="sc-grand"><b>{{ n }}<small style="font-size:48px;color:#B9B6C8">/{{ total }}</small></b><span>{{ libelle }} · 45 s</span></div>{% endblock %}
-{% block action %}<a class="lien-muet desk" href="{{ plus_tard }}">Plus tard</a><div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Suivant' form_id='f' %}</div>{% endblock %}
+{% block scene %}<div class="sc-grand sc-carte"><b>{{ n }}<small>/{{ total }}</small></b><span>{{ libelle }} · 45 s</span></div>{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Suivant' form_id='f' %}</div>{% endblock %}

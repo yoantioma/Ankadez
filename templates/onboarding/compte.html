@@ -1,5 +1,6 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}Créez votre compte{% endblock %}
+{% block h1 %}Créez votre compte{% endblock %}
 {% block contenu %}
 {% include 'onboarding/partials/barre.html' %}
 <div class="titre-bloc">
@@ -20,13 +21,10 @@
   </div>
   <div class="mob" style="margin-top:4px"><button class="btn" type="submit">Recevoir le code</button></div>
   <div class="ou"><i></i><span>ou</span><i></i></div>
-  <a class="btn btn-contour" href="{% url 'onboarding:compte_google' profil.cle %}">{% icone 'globe' 20 '#15132B' %}Continuer avec Google</a>
-  <a class="btn btn-contour" href="{% url 'onboarding:compte_email' profil.cle %}">{% icone 'mail' 20 '#15132B' %}Continuer avec un e-mail</a>
+  <div class="paire"><a class="btn btn-contour" href="{% url 'onboarding:compte_google' profil.cle %}">{% icone 'globe' 20 '#15132B' %}<span><span class="mob">Continuer avec </span>Google</span></a>
+  <a class="btn btn-contour" href="{% url 'onboarding:compte_email' profil.cle %}">{% icone 'mail' 20 '#15132B' %}<span><span class="mob">Continuer avec un e-mail</span><span class="desk">E-mail</span></span></a></div>
 </form>
 <p class="mention-bas">Votre numéro sert uniquement à sécuriser votre compte. Il n’est jamais partagé sans votre accord.</p>
 {% endblock %}
-{% block scene %}
-<div class="sc-liste"><b>Votre compte</b><small>Aucun mot de passe à retenir</small>
-  <ul><li>{% icone 'telephone' 20 '#5536E9' %}Numéro vérifié</li><li>{% icone 'cadenas' 20 '#5536E9' %}Connexion depuis ce navigateur</li><li>{% icone 'fichier' 20 '#5536E9' %}Profil à compléter</li></ul></div>
-{% endblock %}
+{% block scene %}<div class="sc-bulle"><small>WhatsApp · AnkadeZ</small><p>Votre code AnkadeZ : 481 205. Il expire dans 10 minutes. Ne le partagez avec personne.</p><em>Merci</em></div>{% endblock %}
 {% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Recevoir le code' form_id='f' %}</div>{% endblock %}

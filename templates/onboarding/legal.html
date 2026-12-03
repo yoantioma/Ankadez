@@ -1,7 +1,7 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}{% if page == 'conditions' %}Conditions d’utilisation{% else %}Politique de protection des données{% endif %}{% endblock %}
 {% block page %}page-legal{% endblock %}
-{% block desk_tete %}{% endblock %}
+{% block desk_tete %}{% endblock %}{% block pied %}{% endblock %}{% block composition %}{% endblock %}
 {% block contenu %}
 <div class="intro-tete"><span class="marque">{% include 'onboarding/partials/marque.html' %}</span></div>
 <div class="titre-bloc">

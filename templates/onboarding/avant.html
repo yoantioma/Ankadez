@@ -1,5 +1,6 @@
 {% extends 'onboarding/base.html' %}{% load onboarding %}
 {% block titre %}Encore 45 secondes ?{% endblock %}
+{% block h1 %}Encore 45 secondes ?{% endblock %}
 {% block contenu %}
 <div class="plus-tard-haut mob"><a class="lien-muet" href="{% url 'onboarding:tableau' profil.cle %}?plus_tard=1">Plus tard</a></div>
 <div class="avant-corps">
@@ -7,9 +8,10 @@
   <div class="txt">
     <h1>Compte créé. Encore 45 secondes ?</h1>
     <p>Quelques questions à un tap, et votre tableau de bord sera construit pour vous. Sinon, vous arrivez sur la version générique et pourrez y revenir.</p>
+    <p class="desk"><a href="{% url 'onboarding:tableau' profil.cle %}?plus_tard=1" style="font-weight:700">Aller au tableau de bord</a></p>
   </div>
 </div>
 <div class="action mob" style="padding-top:0"><a class="btn" href="{% url 'onboarding:question' profil.cle 1 %}">Commencer</a><a class="lien-second" href="{% url 'onboarding:tableau' profil.cle %}?plus_tard=1">Aller au tableau de bord</a></div>
 {% endblock %}
-{% block scene %}<div class="sc-grand">{% include 'onboarding/partials/jauge.html' with valeur=75 affiche=45 taille=220 epaisseur=18 police=72 sous='secondes' sous_police=18 %}<span>{% if profil.mode == 'diagnostic' %}Diagnostic{% else %}Monde idéal{% endif %} · {{ profil.questions|length }} questions</span></div>{% endblock %}
-{% block action %}<a class="lien-second desk" href="{% url 'onboarding:tableau' profil.cle %}?plus_tard=1">Aller au tableau de bord</a><div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Commencer' href=commencer %}</div>{% endblock %}
+{% block scene %}<div class="sc-carte">{% include 'onboarding/partials/jauge.html' with valeur=75 affiche=45 taille=220 epaisseur=18 police=72 sous='secondes' sous_police=18 %}<span>{% if profil.mode == 'diagnostic' %}Diagnostic{% else %}Monde idéal{% endif %} · {{ profil.questions|length }} questions</span></div>{% endblock %}
+{% block action %}<div class="desk" style="flex:1">{% include 'onboarding/partials/bouton.html' with texte='Commencer' href=commencer %}</div>{% endblock %}

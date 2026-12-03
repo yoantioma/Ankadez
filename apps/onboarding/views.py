@@ -15,6 +15,7 @@ from django.views.decorators.http import require_http_methods
 from apps.accounts import codes
 
 from . import contenu as C
+from .mise import mise
 from .compte import EmailDejaUtilise, creer_compte, email_disponible, enregistrer_etape7
 
 CLE = 'onboarding'
@@ -115,7 +116,7 @@ def intro(request, profil, n):
     retour = reverse('onboarding:intro', args=[profil, n - 1]) if n > 1 else (
         reverse('onboarding:accueil') + (f'?profil={profil}' if p['sous_profils'] else ''))
     return render(request, 'onboarding/intro.html', _ctx(
-        request, p, n=n, total=total, points=range(1, total + 1), nom=nom, titre=titre, texte=texte,
+        request, p, **mise(p, 'intro', n), n=n, total=total, points=range(1, total + 1), nom=nom, titre=titre, texte=texte,
         visuel=f'onboarding/visuels/{profil}_{n}.html', dernier=dernier, suite=suite, retour=retour,
         passer=reverse('onboarding:compte', args=[profil])))
 
@@ -163,7 +164,7 @@ def compte(request, profil):
             _maj(request, indicatif=indicatif, numero=numero, canal=canal, mode_compte='telephone')
             return redirect('onboarding:code', profil=profil)
     return render(request, 'onboarding/compte.html', _ctx(
-        request, p, erreur=erreur, indicatif=indicatif, numero=_format_numero(numero), canal=canal,
+        request, p, **mise(p, 'compte'), erreur=erreur, indicatif=indicatif, numero=_format_numero(numero), canal=canal,
         indicatifs=INDICATIFS, retour=reverse('onboarding:intro', args=[profil, len(p['intros'])]), etape=1))
 
 
@@ -203,7 +204,7 @@ def compte_email(request, profil):
                 erreur = str(e)
                 envoye = bool(codes.email_en_attente(request, 'inscription'))
     return render(request, 'onboarding/compte_email.html', _ctx(
-        request, p, erreur=erreur, info=info, envoye=envoye, email=email, cases=range(6),
+        request, p, **mise(p, 'code'), erreur=erreur, info=info, envoye=envoye, email=email, cases=range(6),
         attente=min(codes.attente_restante(request), 59), retour=reverse('onboarding:compte', args=[profil]), etape=1))
 
 
@@ -233,7 +234,7 @@ def code(request, profil):
             _maj(request, compte_ok=True)
             return redirect('onboarding:informations', profil=profil)
     return render(request, 'onboarding/code.html', _ctx(
-        request, p, erreur=erreur, numero=f"{etat.get('indicatif', '+237')} {_format_numero(etat['numero'])}",
+        request, p, **mise(p, 'code'), erreur=erreur, numero=f"{etat.get('indicatif', '+237')} {_format_numero(etat['numero'])}",
         canal='WhatsApp' if etat.get('canal') == 'whatsapp' else 'SMS', cases=range(6),
         touches=['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'],
         retour=reverse('onboarding:compte', args=[profil]), etape=1))
@@ -307,7 +308,7 @@ def informations(request, profil):
         return redirect('onboarding:confidentialite', profil=profil)
     retour = reverse('onboarding:code', args=[profil]) if etat.get('mode_compte') == 'telephone' else reverse('onboarding:compte', args=[profil])
     return render(request, 'onboarding/informations.html', _ctx(
-        request, p, form=form, particulier=particulier, retour=retour, etape=2))
+        request, p, **mise(p, 'informations'), form=form, particulier=particulier, retour=retour, etape=2))
 
 
 # --- Étape 6 : confidentialité et consentement ------------------------------------------------------
@@ -338,7 +339,7 @@ def confidentialite(request, profil):
                 return redirect('onboarding:tableau', profil=profil)  # « Je découvre » : pas de questions.
             return redirect('onboarding:avant', profil=profil)
     return render(request, 'onboarding/confidentialite.html', _ctx(
-        request, p, nda=nda, erreur=erreur, retour=reverse('onboarding:informations', args=[profil]), etape=3))
+        request, p, **mise(p, 'confidentialite'), nda=nda, erreur=erreur, retour=reverse('onboarding:informations', args=[profil]), etape=3))
 
 
 def _consenti(etat, profil):
@@ -354,7 +355,9 @@ def avant(request, profil):
         return redirect('onboarding:confidentialite', profil=profil)
     if not p['questions']:
         return redirect('onboarding:tableau', profil=profil)
-    return render(request, 'onboarding/avant.html', _ctx(request, p, commencer=reverse('onboarding:question', args=[profil, 1])))
+    return render(request, 'onboarding/avant.html', _ctx(
+        request, p, **mise(p, 'avant'), retour=reverse('onboarding:confidentialite', args=[profil]),
+        commencer=reverse('onboarding:question', args=[profil, 1])))
 
 
 def _cle_groupe(i):
@@ -417,7 +420,7 @@ def question(request, profil, n):
     libelle = 'Diagnostic' if p['mode'] == 'diagnostic' else 'Monde idéal'
     retour = reverse('onboarding:question', args=[profil, n - 1]) if n > 1 else reverse('onboarding:avant', args=[profil])
     return render(request, 'onboarding/question.html', _ctx(
-        request, p, n=n, total=len(qs), segments=range(1, len(qs) + 1), q=qd, libelle=libelle,
+        request, p, **mise(p, 'question', n), n=n, total=len(qs), segments=range(1, len(qs) + 1), q=qd, libelle=libelle,
         choisis=actuelle.get('choix', []), groupes=groupes, champ=actuelle.get('champ', ''), erreur=erreur,
         retour=retour, plus_tard=reverse('onboarding:tableau', args=[profil]) + '?plus_tard=1'))
 
@@ -493,7 +496,10 @@ def resultat(request, profil):
         return redirect('onboarding:confidentialite', profil=profil)
     if not etat.get('etape7'):
         return redirect('onboarding:question', profil=profil, n=1)
-    ctx = _ctx(request, p, tableau=reverse('onboarding:tableau', args=[profil]), cartouche=C.CARTOUCHE)
+    if not p['questions']:
+        return redirect('onboarding:tableau', profil=profil)
+    ctx = _ctx(request, p, **mise(p, 'resultat'), retour=reverse('onboarding:question', args=[profil, len(p['questions'])]),
+               tableau=reverse('onboarding:tableau', args=[profil]), cartouche=C.CARTOUCHE)
     if p['mode'] == 'diagnostic':
         ctx['diag'] = score_pme(etat) if profil == 'pme' else indice_collectivite(etat)
         ctx['titre_score'] = 'Votre pré-score' if profil == 'pme' else 'Indice d’attractivité'
